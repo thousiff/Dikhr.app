@@ -1,13 +1,72 @@
-# Dikhr
+Dikhr
 
-This repository reconstructs the working site from its Vercel production assets. The original React and TypeScript project was unavailable after a workspace reset. The original directory holds the deployed distribution, including minified JavaScript and JSON. Keep this baseline unchanged. The build applies editable changes from build.mjs, corrections.js, kannada.json and salawaat.json.
+A little remembrance, every day.
 
-Run `npm run build` with Node 24. Publish only the generated site directory. Run `npm start` for a local preview with Python 3. For browser tests, install dependencies with `npm install` and run `npm test` while the server is running. The test uses /usr/bin/chromium.
+Your moment of peace in a busy world.
 
-## Sources
+A thoughtfully designed digital companion for duas, dhikr, Quran and everyday Islamic learning, with Arabic, English and ಕನ್ನಡ (Kannada).
 
-The MIT license covers original code only. Third-party software, fonts, texts and recordings retain their own terms. See original/report.html and the source notices embedded in the data. Kannada narrations are from HadeethEnc v1.36.0. Each key in kannada.json maps an entry ID to a source ID and the full related narration. Keep these distinct from direct translations of short excerpts. QuranEnc meanings remain unchanged. The phonetic aids are drafts for review. The build checks that 150 aligned passages use the same Arabic and Kannada as the full Quran.
+Open Dikhr
 
-## Library and language updates
+Explore the website · Sources & review notes · Share feedback
 
-finish.mjs applies Kannada topic labels, the home counter, the bilingual HadeethEnc collection and reading changes. The 40 additional narrations in hadith.json are an independent selection from HadeethEnc, not an exact transcription of the handbook supplement. Their original-language texts and English and Kannada translations are provided without phonetic lines. meanings.json maps existing entries to HadeethEnc IDs and published Kannada excerpts. See the generated report for credits. The library count excludes surah records. Use Quran for all 114 chapters.
+Bismillah. Why Dikhr?
+
+Ever wanted to make a dua but couldn't remember the words? Wanted to understand what you were reciting, without switching between a dozen websites?
+
+That's why I built Dikhr.
+
+I wanted a place where people who find Arabic difficult, especially Kannada-speaking families, could learn the pronunciation, understand the meaning and make remembrance part of their everyday lives. Whether you're learning your first dua or revisiting familiar adhkar, you can begin with just one reading.
+
+There's no account to create. Open Dikhr, find what you need, and take a moment for remembrance.
+
+A day with Dikhr
+
+When	What you can explore
+At dawn	Morning adhkar and the day's prayer times
+Throughout the day	Duas for everyday moments, salawaat and praises of Allah
+At prayer time	A countdown to the next salah and guidance for wudu and salah
+In a quiet moment	Quran, a daily reflection or the dhikr counter
+Before bed	Evening and bedtime duas
+Try it for yourself: Find today's reading.
+
+What's inside?
+
+A digital dua library: Over 500 readings in the current release, including daily duas, Quranic supplications, duas of the Prophets and hadith.
+The complete Quran: Browse all 114 surahs and 6,236 ayahs in a dedicated Quran section.
+Read and understand: Arabic first, with transliteration and meaning in English or Kannada where available.
+Prayer times: Local prayer times, sunrise, a countdown to the next salah, and Hijri and Gregorian dates.
+Three daily reflections: A dua, a hadith and a dhikr to return to throughout the day.
+Digital dhikr counter: Count at your own pace, with undo and reset controls.
+Illustrated guides: Step-by-step learning for wudu, salah and ghusl, alongside guidance on building a daily habit.
+Made for families: A phone-friendly layout, clear navigation and a larger-text option for comfortable reading.
+Designed to feel calm
+
+Dikhr's visual language is inspired by dawn skies, courtyard architecture and warm, gentle colours. The Kaaba-inspired courtyard welcomes visitors, while simple reading cards keep attention on the words that matter.
+
+The design is deliberately approachable for beginners, older readers and anyone who prefers a little less clutter.
+
+Built with care
+
+Dikhr is built using React, Vite and Three.js, with prayer-time calculations powered by Adhan. Its live web experience is hosted on Vercel.
+
+Content comes first. Religious texts deserve care, context and accurate attribution. Dikhr displays references alongside readings and keeps a sources and review-notes page. Kannada transliterations and other material that still needs proofreading should be treated accordingly.
+
+Sources acknowledged in the app include the Dua and Dhikr Handbook, Tanzil Project, QuranEnc and HadeethEnc, among others. Please see the full sources and review notes for details. Dikhr is a learning aid, not a substitute for qualified religious guidance.
+
+Help Dikhr grow
+
+If you have ideas, notice an error or know someone who would benefit from Dikhr, I'd love your help.
+
+Share the website with friends, parents and family members.
+Try a reading in Kannada or English and tell me what could be clearer.
+Report typos, missing references, translation issues or accessibility improvements through GitHub Issues.
+For religious-content corrections, please include the reading title, reference and a reliable source whenever possible.
+
+Small moments. Meaningful remembrance.
+
+May Dikhr make it a little easier for all of us to remember Allah.
+
+Visit Dikhr →
+
+Made with care by Fayaz Thousif Khan.
