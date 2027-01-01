@@ -92,3 +92,39 @@ s=fs.readFileSync(main,'utf8')
 change('children:c(`About`)}),O.jsx(`a`,{href:`/report.html`,target:`_blank`,rel:`noreferrer`,children:c(`Sources & review notes`)})','children:c(`About`)})')
 change('children:e[n].meaning})','children:e[n].meaning}),i&&["88","85"].includes(e.id)&&O.jsx("p",{lang:"kn",children:e.id==="88"?"ನೂರು ಬಾರಿ":"ಮೂರು ಬಾರಿ"})')
 fs.writeFileSync(main,s)
+
+fs.copyFileSync("night.js","site/assets/night.js")
+change('try{return JSON.parse(localStorage.getItem(`settings`)||`null`)||Ee}catch{return Ee}', 'let saved;try{saved=JSON.parse(localStorage.getItem("settings"))}catch{}return {...Ee,...saved,place:saved?.place||bengaluru}')
+change('className:`hero`','className:night?"hero night":"hero"')
+change('w=i.getHours(),re=C?', 'night=k.useMemo(()=>nightAt(C?.days,S*60000),[C,S]),w=i.getHours(),re=C?')
+change('O.jsx(on,{plan:C})','O.jsx(on,{plan:C,night})')
+change('function on({plan:e})','function on({plan:e,night})')
+change('className:`scene`,children:[','className:"scene",children:[night&&O.jsx("div",{className:"moon","aria-hidden":true,style:{left:night.left,top:night.top},children:O.jsxs("svg",{viewBox:"0 0 48 48",children:[O.jsx("circle",{cx:24,cy:24,r:21,fill:"#344466",stroke:"#a7c5dc"}),O.jsx("path",{d:night.path,fill:"#fff4cb"})]})}),')
+fs.writeFileSync(main,'import {nightAt,bengaluru} from "./night.js";\n'+s)
+fs.appendFileSync("site/assets/index-u231WjoY.css",`
+.hero.night{background:radial-gradient(ellipse at 74% 113%,#f29e8088,transparent 40%),linear-gradient(#08132f,#172d57 52%,#45558a 79%,#ae829b)}
+.night:before{content:"";position:absolute;inset:0;z-index:-2;background:url(/assets/stars.svg) repeat;background-size:520px 330px;mask-image:linear-gradient(black 48%,transparent 94%)}
+.night .sky{filter:brightness(.48) saturate(1.6) hue-rotate(22deg);opacity:.64}
+.night .drift{opacity:.12}
+.night .intro{color:#fffaf0;text-shadow:0 2px 6px #071834}
+.night .date,.night .hijri,.night h1{color:#fffaf0}
+.night .read{background:#126961;box-shadow:0 0 0 1px #94daca,0 4px 0 #0b303d}
+.moon{width:9.6%;position:absolute;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.moon svg{display:block;width:100%;filter:drop-shadow(0 0 7px #ffebba98) drop-shadow(0 0 18px #adc9ff99)}
+.night .rotate{z-index:2}
+@media(prefers-reduced-motion:no-preference){.moon{transition:left 2s linear,top 2s linear}.night:before{animation:stars-in 2s ease-out}@keyframes stars-in{from{opacity:0}}}
+`)
+let seed=43
+const random=()=> (seed=seed*16807%2147483647)/2147483647
+const stars=Array.from({length:115},(_,i)=>{
+ const x=Math.round(random()*510)+5,y=Math.round(random()*320)+5
+ return '<g transform="translate('+x+' '+y+')" opacity="'+(.3+random()*.65).toFixed(2)+'">'+(i%19===0?'<path d="M0 -5Q0 0 4 0Q0 0 0 5Q0 0 -4 0Q0 0 0 -5" fill="#ffe4a9"/>':'<circle r="'+(.45+random()*.85).toFixed(2)+'"/>')+'</g>'
+})
+fs.writeFileSync('site/assets/stars.svg','<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" fill="#f9fbff">'+stars.join('')+'</svg>')
+
+s=fs.readFileSync(main,'utf8')
+span('let n=new we(e,t),r=n.getHours()', '}var rt=', 'return new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:t}).format(e).replace(/\\s+/g," ")')
+change('let a=new we(e,n.zone),o=', 'let a=new Date(dayIndex(e,n.zone)*86400000),o=')
+change('new Date(a.getFullYear(),a.getMonth(),a.getDate()+e,12)','new Date(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate()+e,12)')
+change('let r=new we(e,t.place?.zone);return new Date(Date.UTC(r.getFullYear(),r.getMonth(),r.getDate()+t.shift+(n&&+e>=n?1:0)))','return new Date((dayIndex(e,t.place?.zone)+t.shift+(n&&+e>=n?1:0))*86400000)')
+fs.writeFileSync(main,s)
