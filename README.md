@@ -7,3 +7,7 @@ Run `npm run build` with Node 24. Publish only the generated site directory. Run
 ## Sources
 
 The MIT license covers original code only. Third-party software, fonts, texts and recordings retain their own terms. See original/report.html and the source notices embedded in the data. Kannada narrations are from HadeethEnc v1.36.0. Each key in kannada.json maps an entry ID to a source ID and the full related narration. Keep these distinct from direct translations of short excerpts. QuranEnc meanings remain unchanged. The phonetic aids are drafts for review. The build checks that 150 aligned passages use the same Arabic and Kannada as the full Quran.
+
+## Library and language updates
+
+finish.mjs applies Kannada topic labels, the home counter, the bilingual HadeethEnc collection and reading changes. The 40 additional narrations in hadith.json are an independent selection from HadeethEnc, not an exact transcription of the handbook supplement. Their original-language texts and English and Kannada translations are provided without phonetic lines. meanings.json maps existing entries to HadeethEnc IDs and published Kannada excerpts. See the generated report for credits. The library count excludes surah records. Use Quran for all 114 chapters.
