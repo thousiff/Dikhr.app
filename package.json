@@ -1,0 +1,1 @@
+{"name":"dikhr-app","private":true,"type":"module","scripts":{"build":"node build.mjs","start":"python3 -m http.server 4173 --directory site","test":"node check.cjs"},"devDependencies":{"playwright":"1.56.1"}}
